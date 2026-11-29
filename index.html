@@ -1380,9 +1380,155 @@
   .lx-lamp:hover .lx-pull{transform:none;}
   @media (prefers-reduced-motion:reduce){ .lx-cord{animation:none;} }
 
+  /* ======================================================================
+     WORLD-CLASS PASS: mobile menu, About, How it works, FAQ, final CTA, footer
+     ====================================================================== */
+  html{scroll-padding-top:84px;}
+  .skip-link{position:absolute; left:12px; top:-60px; z-index:5000; padding:10px 16px; border-radius:10px; background:#22D3EE; color:#06111F; font-weight:700; text-decoration:none; transition:top .2s;}
+  .skip-link:focus{top:12px;}
+  :focus-visible{outline:2px solid #22D3EE; outline-offset:3px;}
+  /* shared buttons */
+  .wc-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:12px; font:700 15px var(--font-body, Inter, sans-serif); text-decoration:none; cursor:pointer; border:0; transition:transform .2s, background .2s, box-shadow .2s, color .2s, border-color .2s;}
+  .wc-btn.primary{color:#fff; background:linear-gradient(135deg,#1261FF,#22D3EE); box-shadow:0 12px 28px -12px rgba(18,97,255,0.8);}
+  .wc-btn.primary:hover{transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(18,97,255,0.9);}
+  .wc-btn.ghost{color:#0F172A; background:transparent; border:1.5px solid #CBD5E1;}
+  .wc-btn.ghost:hover{border-color:#1261FF; color:#1261FF;}
+  .wc-btn.light{color:#0B1220; background:#fff; box-shadow:0 12px 30px -14px rgba(0,0,0,0.6);}
+  .wc-btn.light:hover{transform:translateY(-2px);}
+  .wc-btn.ghost-light{color:#fff; background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.35);}
+  .wc-btn.ghost-light:hover{background:rgba(255,255,255,0.16);}
+
+  /* ---------- mobile menu ---------- */
+  .nav-burger{display:none; width:44px; height:44px; border-radius:12px; border:1px solid rgba(148,197,255,0.22); background:rgba(148,197,255,0.06); cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; padding:0;}
+  .nav-burger span{display:block; width:20px; height:2px; border-radius:2px; background:#E2E8F0; transition:transform .3s, opacity .2s;}
+  header.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  header.menu-open .nav-burger span:nth-child(2){opacity:0;}
+  header.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-right .nav-extra{display:none;}
+  @media (max-width:1279px){
+    header{position:sticky; top:0;}
+    header .nav{flex-direction:row !important; justify-content:space-between !important; align-items:center !important; flex-wrap:nowrap !important; padding:12px 18px !important; position:relative; row-gap:0 !important; gap:12px;}
+    header .nav .brand{min-width:0;}
+    body.menu-lock #faqBotLauncher, body.menu-lock .fx-kbd-hint{display:none !important;}
+    .nav-burger{display:inline-flex;}
+    header .nav-right{display:none !important;}
+    header.menu-open .nav-right{display:flex !important; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0; flex-wrap:nowrap !important;
+      padding:8px 18px 20px; background:rgba(7,13,26,0.98); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid rgba(148,197,255,0.14);
+      max-height:calc(100vh - 68px); overflow-y:auto; box-shadow:0 30px 60px -20px rgba(0,0,0,0.8); animation:menuIn .25s ease;}
+    @keyframes menuIn{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:none;}}
+    header.menu-open .nav-right a{margin:0 !important; padding:14px 4px !important; font-size:16px !important; border-bottom:1px solid rgba(148,197,255,0.08); display:block;}
+    header.menu-open .nav-right .nav-extra{display:block;}
+    header.menu-open .nav-right .nav-sign{display:flex !important; justify-content:center; margin-top:14px !important; border-bottom:1.5px solid rgba(245,165,36,0.45); border-radius:12px; padding:13px !important;}
+    header.menu-open .nav-right .nav-sign .nav-sign-txt{display:inline !important;}
+    header.menu-open .nav-right .nav-cta{margin-top:10px !important; text-align:center; border-radius:12px; padding:14px !important;}
+    body.menu-lock{overflow:hidden;}
+  }
+
+  /* ---------- About ---------- */
+  .about{padding:96px 0 !important;}
+  .about-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center;}
+  .about-copy p{font-size:17px; line-height:1.7; color:#334155; margin:0 0 16px; max-width:60ch;}
+  .about-checks{list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px 18px;}
+  .about-checks li{position:relative; padding-left:30px; font-weight:600; color:#0F172A; font-size:15px;}
+  .about-checks li::before{content:'\2713'; position:absolute; left:0; top:-1px; width:21px; height:21px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#fff; background:linear-gradient(135deg,#1261FF,#22D3EE);}
+  .about-sign{margin-top:24px; font-family:'Fraunces', Georgia, serif; font-style:italic; font-size:19px; color:#1261FF;}
+  .about-stats{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .astat{position:relative; overflow:hidden; padding:26px 22px; border-radius:18px; background:#fff; border:1px solid #E2E8F0; box-shadow:0 20px 40px -30px rgba(15,23,42,0.35);}
+  .astat::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c);}
+  .astat::after{content:''; position:absolute; right:-40px; top:-40px; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);}
+  .astat b{display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(28px,3vw,38px); letter-spacing:-0.03em; color:#0B1220; line-height:1.05;}
+  .astat span{display:block; margin-top:6px; font-size:14px; color:#64748B;}
+  .astat:nth-child(2), .astat:nth-child(4){transform:translateY(22px);}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr; gap:36px;} .astat:nth-child(2), .astat:nth-child(4){transform:none;} }
+  @media (max-width:480px){ .about-checks{grid-template-columns:1fr;} .astat{padding:20px 16px;} }
+
+  /* ---------- How it works ---------- */
+  .process{position:relative; padding:96px 0; background:#fff; overflow:hidden;}
+  .process-head{text-align:center; max-width:640px; margin:0 auto 52px;}
+  .process-head h2{margin:10px 0 12px;}
+  .process-head p{color:#64748B; margin:0; font-size:17px;}
+  .process-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; position:relative;}
+  .process-steps::before{content:''; position:absolute; top:58px; left:12%; right:12%; height:2px; background:repeating-linear-gradient(90deg,#CBD5E1 0 8px, transparent 8px 16px);}
+  .pstep{position:relative; padding:26px 22px 24px; border-radius:18px; background:#fff; border:1px solid #E2E8F0; text-align:left; transition:transform .25s, box-shadow .25s, border-color .25s;}
+  .pstep:hover{transform:translateY(-5px); border-color:color-mix(in srgb, var(--c) 50%, #E2E8F0); box-shadow:0 26px 50px -30px color-mix(in srgb, var(--c) 70%, transparent);}
+  .pstep-n{position:absolute; top:18px; right:20px; font:800 13px var(--font-mono); color:#CBD5E1; letter-spacing:.08em;}
+  .pstep-ic{width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#fff; margin-bottom:18px; position:relative; z-index:1;
+    background:linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #1261FF)); box-shadow:0 14px 28px -14px var(--c);}
+  .pstep-ic svg{width:28px; height:28px;}
+  .pstep h3{margin:0 0 8px; font-family:var(--font-display); font-size:18px; color:#0B1220;}
+  .pstep p{margin:0; color:#64748B; font-size:14.5px; line-height:1.6;}
+  .process-cta{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:40px;}
+  @media (max-width:980px){ .process-steps{grid-template-columns:1fr 1fr;} .process-steps::before{display:none;} }
+  @media (max-width:560px){ .process-steps{grid-template-columns:1fr;} .process{padding:72px 0;} }
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:96px 0; background:#F8FAFC;}
+  .faq-grid{display:grid; grid-template-columns:0.85fr 1.4fr; gap:56px; align-items:start;}
+  .faq-side{position:sticky; top:110px;}
+  .faq-side h2{margin:10px 0 12px;}
+  .faq-side p{color:#64748B; font-size:16.5px; margin:0 0 24px;}
+  .faq-side-cta{display:flex; gap:10px; flex-wrap:wrap;}
+  .faq-list{display:flex; flex-direction:column; gap:12px;}
+  .faq-item{border-radius:16px; background:#fff; border:1px solid #E2E8F0; transition:border-color .25s, box-shadow .25s;}
+  .faq-item[open]{border-color:#BFD3FF; box-shadow:0 20px 40px -30px rgba(18,97,255,0.5);}
+  .faq-item summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 22px; font:700 16.5px var(--font-display); color:#0B1220;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-ic{position:relative; width:28px; height:28px; flex:none; border-radius:9px; background:#EEF3FF; transition:background .25s, transform .3s;}
+  .faq-ic::before, .faq-ic::after{content:''; position:absolute; left:50%; top:50%; width:12px; height:2px; margin:-1px 0 0 -6px; border-radius:2px; background:#1261FF; transition:transform .3s;}
+  .faq-ic::after{transform:rotate(90deg);}
+  .faq-item[open] .faq-ic{background:#1261FF; transform:rotate(180deg);}
+  .faq-item[open] .faq-ic::before, .faq-item[open] .faq-ic::after{background:#fff;}
+  .faq-item[open] .faq-ic::after{transform:rotate(0);}
+  .faq-a{padding:0 22px 20px;}
+  .faq-a p{margin:0; color:#475569; font-size:15.5px; line-height:1.7;}
+  .faq-item[open] .faq-a{animation:faqIn .35s ease;}
+  @keyframes faqIn{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;}}
+  @media (max-width:900px){ .faq-grid{grid-template-columns:1fr; gap:28px;} .faq-side{position:static;} }
+
+  /* ---------- final CTA ---------- */
+  .final-cta{padding:30px 0 96px; background:#F8FAFC;}
+  .fc-box{position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap; padding:48px 52px; border-radius:26px;
+    background:linear-gradient(120deg,#0A1A3F 0%,#1239A8 45%,#1261FF 70%,#22D3EE 120%); color:#fff; box-shadow:0 40px 80px -40px rgba(18,97,255,0.7);}
+  .fc-glow{position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 85% 20%, rgba(255,255,255,0.22), transparent 40%), radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.3px); background-size:auto, 22px 22px;}
+  .fc-copy{position:relative; max-width:560px;}
+  .fc-copy h2{color:#fff; margin:0 0 10px; font-size:clamp(28px,3.4vw,40px); line-height:1.12;}
+  .fc-copy p{margin:0; color:rgba(255,255,255,0.82); font-size:17px;}
+  .fc-actions{position:relative; display:flex; gap:12px; flex-wrap:wrap;}
+  @media (max-width:640px){ .fc-box{padding:34px 24px; border-radius:20px;} .fc-actions{width:100%;} .fc-actions .wc-btn{flex:1 1 100%;} }
+
+  /* ---------- footer ---------- */
+  .site-footer{background:#050A15; color:#94A3B8; padding:72px 0 28px; font-family:var(--font-body, Inter, sans-serif); text-align:left; font-size:15px;}
+  .sf-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px;}
+  .sf-logo{display:inline-flex; align-items:center; gap:12px; text-decoration:none; margin-bottom:16px;}
+  .sf-logo svg{width:40px; height:40px; border-radius:11px;}
+  .sf-logo span{font-family:var(--font-display); font-weight:800; font-size:22px; color:#fff; letter-spacing:-0.01em;}
+  .sf-logo em{font-style:normal; background:linear-gradient(90deg,#22D3EE,#A78BFA); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .sf-brand p{margin:0 0 16px; max-width:38ch; line-height:1.65; font-size:14.5px;}
+  .sf-mail{color:#22D3EE; text-decoration:none; font-weight:600;}
+  .sf-mail:hover{text-decoration:underline;}
+  .sf-col{display:flex; flex-direction:column; gap:11px;}
+  .sf-col h4{margin:0 0 6px; font:600 11.5px var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:#E2E8F0;}
+  .sf-col a{color:#94A3B8; text-decoration:none; font-size:14.5px; transition:color .2s, transform .2s; width:max-content; max-width:100%;}
+  .sf-col a:hover{color:#fff; transform:translateX(3px);}
+  .sf-bottom{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:52px; padding-top:24px; border-top:1px solid rgba(148,197,255,0.10); font-size:13px; color:#64748B;}
+  @media (max-width:900px){ .sf-grid{grid-template-columns:1fr 1fr; gap:32px;} .sf-brand{grid-column:1/-1;} }
+  @media (max-width:480px){ .sf-grid{grid-template-columns:1fr;} .site-footer{padding:56px 0 24px;} }
+  @media (prefers-reduced-motion:reduce){ .faq-item[open] .faq-a, header.menu-open .nav-right{animation:none;} }
+  /* polish: footer link reset, wider contact, consistent button font */
+  .site-footer a{margin:0;}
+  .site-footer .sf-col a:hover, .site-footer .sf-mail:hover{color:#fff;}
+  .contact .wrap{max-width:1100px;}
+  .contact-panel{max-width:none; grid-template-columns:0.8fr 1.2fr;}
+  @media (max-width:760px){ .contact-panel{grid-template-columns:1fr;} }
+  .contact .contact-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .price-btn, .contact-btn, .bulk-btn, .cta-btn{font-family:var(--font-body, Inter, sans-serif) !important; letter-spacing:0 !important; font-weight:700 !important; border-radius:10px !important;}
+
+
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do your leads come from?", "acceptedAnswer": {"@type": "Answer", "text": "I research every lead by hand, using LinkedIn Sales Navigator, company websites, marketplaces like Amazon, and premium tools such as Apollo, Hunter and SalesQL. Then I check each record myself before it reaches you. No bulk-scraped lists."}}, {"@type": "Question", "name": "Are the emails verified?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every email is verified before delivery to keep your bounce rate low. Personal phone numbers are available on request."}}, {"@type": "Question", "name": "Can I see a sample first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell me your target market and I will send a free sample, so you can check the quality before you pay anything."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Amazon seller leads are $280 per 1,000 for the US and Germany, and $320 for the UK. B2B leads start at $190, Shopify leads at $200, Stripe and Gmail ecommerce leads at $230, and Etsy and most other types at $180 per 1,000. Orders of 5,000+ leads get 15% off and 10,000+ get 20% off automatically. The minimum order is 1,000 leads."}}, {"@type": "Question", "name": "How long does delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the volume and how specific your filters are. You get a clear delivery date with your quote, before you pay."}}, {"@type": "Question", "name": "What format will I receive?", "acceptedAnswer": {"@type": "Answer", "text": "Excel, CSV or Google Sheets, with the columns you choose, ready to import into your CRM or outreach tool."}}, {"@type": "Question", "name": "Which countries do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "Worldwide. Most clients target the USA, Germany, the UK and Spain, and I also cover the rest of Europe, Australia and beyond. Amazon leads cover the US, UK, Germany, Spain, Australia, France and Mexico marketplaces."}}, {"@type": "Question", "name": "Can I order through Upwork or Fiverr?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can order directly, or through Upwork or Fiverr if you prefer to pay through a platform."}}, {"@type": "Question", "name": "Do you offer anything besides leads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I also offer research and data collection, data cleaning and file conversion, social media management, and website building. See all services in Specialties."}}]}</script>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <header>
   <div class="nav">
@@ -1390,19 +1536,22 @@
 <path d="M31 9.5C21.3 9.5 13.5 17.1 13.5 26.6 13.5 39.2 31 55.5 31 55.5S48.5 39.2 48.5 26.6C48.5 17.1 40.7 9.5 31 9.5Z" fill="#fff"/>
 <circle cx="31" cy="22.6" r="5.4" fill="#1261FF"/><path d="M21.6 37.6c1.4-5.6 5.1-8.4 9.4-8.4s8 2.8 9.4 8.4c-2.6 2.5-5.8 3.9-9.4 3.9s-6.8-1.4-9.4-3.9Z" fill="#1261FF"/>
 <path d="M50.5 7.5l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6Z" fill="#fff"/></svg></span><span class="name">Leads Expert</span></a>
-    <div class="nav-right">
-      <a href="#about">About</a>
-      <a href="#specialties">Specialties</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#ai-planner">AI Planner</a>
+    <div class="nav-right" id="navMenu">
+      <a href="#specialties">Services</a>
+      <a href="#process">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#work">Track Record</a>
-      <a href="#company-search">Company Search</a>
+      <a href="#ai-planner">AI Planner</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a href="#about" class="nav-extra">About</a>
+      <a href="#work" class="nav-extra">Track Record</a>
+      <a href="#portfolio" class="nav-extra">Recent Work</a>
+      <a href="#company-search" class="nav-extra">Company Search</a>
       <a href="#signin" class="nav-sign" data-open-signin="in" aria-label="Sign in or sign up"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.5" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-sign-txt">Sign in</span></a>
       <a href="#contact" class="nav-cta" id="openLeadModalBtn">Request Custom Leads</a>
     </div>
+  <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -1481,6 +1630,7 @@
   </div>
 </section>
 
+<main id="main">
 <section class="trusted-by">
   <div class="wrap trusted-head">
     <span class="trusted-kicker"><span class="live-dot"></span>Real clients, real results</span>
@@ -1524,52 +1674,27 @@
   </div>
 </section>
 
-<section class="company-search" id="company-search">
-  <div class="wrap">
-    <div class="eyebrow cs-eyebrow">Company Search</div>
-    <h2>Find any company and its decision-makers</h2>
-    <p class="cs-sub">Search by company name or website. See the company's website, its CEO and key people, and its Amazon store or seller profile. Results come live from Google.</p>
-    <form class="cs-form" id="csForm" role="search" autocomplete="off">
-      <label for="csInput" class="sr-only">Company name or website URL</label>
-      <svg class="cs-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m13.6 13.6 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <input type="search" id="csInput" maxlength="120" placeholder="Company name or website, e.g. Unit8 or astrafy.io" aria-describedby="csHint">
-      <button type="submit" class="cs-btn" id="csBtn">Search</button>
-    </form>
-    <p class="cs-hint" id="csHint">Tip: a website (like <code>brand.com</code>) gives the most exact match.</p>
-    <div class="cs-status" id="csStatus" aria-live="polite"></div>
-    <div class="cs-results" id="csResults"></div>
-  </div>
-</section>
-
-<div class="cs-overlay" id="csOverlay" aria-hidden="true">
-  <div class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="csProfileName">
-    <button type="button" class="cs-close" id="csClose" aria-label="Close company profile">&times;</button>
-    <div id="csProfile"></div>
-  </div>
-</div>
-
 <section class="about" id="about">
-  <div class="wrap">
-    <div class="eyebrow">About</div>
-    <h2>Verified leads, sourced by hand</h2>
-    <p class="typewriter" data-typewriter-text="I help agencies, marketers, and businesses find their ideal clients through manually researched, verified leads — not scraped, mass-produced lists. My work covers Amazon and ecommerce seller leads, B2B prospecting, and specialized niches like solar, investor, and homeowner leads, for clients across the USA, Germany, Spain, UK, France, Netherlands, Austria, Australia, and most other markets worldwide."></p>
-    <p class="typewriter" data-typewriter-text="Every list I deliver goes through manual review before it reaches you, with verified emails to keep bounce rates low. I offer a free sample before any commitment, so you can check quality and format first."></p>
-  </div>
-</section>
-
-<section class="reach">
-  <div class="wrap">
-    <div class="eyebrow" style="color:var(--amber);">Global Reach</div>
-    <h2 style="color:var(--paper);">Where my clients are</h2>
-    <div class="reach-panel">
-      <div class="reach-chart">
-        <div class="reach-row"><span class="reach-label">USA</span><div class="reach-bar-track"><div class="reach-bar bar-cyan" data-width="50"></div></div><span class="reach-value">50%</span></div>
-        <div class="reach-row"><span class="reach-label">Germany</span><div class="reach-bar-track"><div class="reach-bar bar-purple" data-width="25"></div></div><span class="reach-value">25%</span></div>
-        <div class="reach-row"><span class="reach-label">UK</span><div class="reach-bar-track"><div class="reach-bar bar-pink" data-width="20"></div></div><span class="reach-value">20%</span></div>
-        <div class="reach-row"><span class="reach-label">Spain</span><div class="reach-bar-track"><div class="reach-bar bar-blue" data-width="5"></div></div><span class="reach-value">5%</span></div>
-      </div>
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="eyebrow">About</div>
+      <h2>Verified leads, sourced by hand</h2>
+      <p>I help agencies, marketers, and businesses find their ideal clients through manually researched, verified leads — not scraped, mass-produced lists. My work covers Amazon and ecommerce seller leads, B2B prospecting, and specialized niches like solar, investor, and homeowner leads, for clients across the USA, Germany, Spain, UK, France, Netherlands, Austria, Australia, and most other markets worldwide.</p>
+      <p>Every list I deliver goes through manual review before it reaches you, with verified emails to keep bounce rates low. I offer a free sample before any commitment, so you can check quality and format first.</p>
+      <ul class="about-checks">
+        <li>Manually researched, never bulk-scraped</li>
+        <li>Verified emails on every record</li>
+        <li>Built to your exact filters</li>
+        <li>Free sample before you pay</li>
+      </ul>
+      <div class="about-sign">&mdash; Minju, Lead Generation Expert</div>
     </div>
-    <p class="reach-note">Plus clients across France, Netherlands, Austria, Australia, and other markets worldwide.</p>
+    <div class="about-stats" aria-label="Track record in numbers">
+      <div class="astat reveal" style="--c:#22D3EE"><b>5,000+</b><span>Orders delivered</span></div>
+      <div class="astat reveal" style="--c:#4ADE80"><b>100%</b><span>Job Success on Upwork</span></div>
+      <div class="astat reveal" style="--c:#A78BFA"><b>8+</b><span>Years of experience</span></div>
+      <div class="astat reveal" style="--c:#FACC15"><b>Top Rated</b><span>Seller on Fiverr</span></div>
+    </div>
   </div>
 </section>
 
@@ -1592,6 +1717,388 @@
         <div class="sx-detail" aria-live="polite"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="process-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From target to inbox-ready list in 4 steps</h2>
+      <p>A simple process, with you in control at every step.</p>
+    </div>
+    <ol class="process-steps">
+      <li class="pstep reveal" style="--c:#22D3EE">
+        <span class="pstep-n">01</span>
+        <div class="pstep-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+        <h3>Tell me your target</h3>
+        <p>Industry, country, job titles, revenue range, or just describe it in plain words to the AI Planner.</p>
+      </li>
+      <li class="pstep reveal" style="--c:#60A5FA">
+        <span class="pstep-n">02</span>
+        <div class="pstep-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Get a free sample</h3>
+        <p>I send a small sample first, so you can check the data quality before you commit.</p>
+      </li>
+      <li class="pstep reveal" style="--c:#A78BFA">
+        <span class="pstep-n">03</span>
+        <div class="pstep-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m8 10.5 1.8 1.8 3.2-3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Research &amp; verification</h3>
+        <p>I research every record by hand and verify each email, matched to your exact filters.</p>
+      </li>
+      <li class="pstep reveal" style="--c:#4ADE80">
+        <span class="pstep-n">04</span>
+        <div class="pstep-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16.5v1.5A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Receive your list</h3>
+        <p>Delivered in Excel, CSV or Google Sheets, ready for your CRM and outreach tools.</p>
+      </li>
+    </ol>
+    <div class="process-cta">
+      <button type="button" class="wc-btn primary" data-open-lead>Start with a free sample</button>
+      <a href="#ai-planner" class="wc-btn ghost">Plan my order with AI</a>
+    </div>
+  </div>
+</section>
+
+<section class="ai-planner" id="ai-planner">
+  <div class="aip-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="aip-head">
+      <div class="aip-eyebrow"><span class="aip-spark" aria-hidden="true">&#10022;</span> AI Lead Planner</div>
+      <h2>Tell AI what you need. <span>Get a plan in seconds.</span></h2>
+      <p>Type your request in plain words. The AI reads it, builds your order and shows the price, or works out who your best customers are.</p>
+    </div>
+
+    <div class="aip-card">
+      <div class="aip-tabs" role="tablist" aria-label="AI Lead Planner mode">
+        <button type="button" role="tab" class="aip-tab active" data-mode="order" aria-selected="true">Quote my order</button>
+        <button type="button" role="tab" class="aip-tab" data-mode="icp" aria-selected="false">Find my ideal customers</button>
+      </div>
+      <form class="aip-form" id="aipForm" autocomplete="off">
+        <label for="aipInput" class="sr-only" id="aipLabel">Describe the leads you need</label>
+        <textarea id="aipInput" rows="3" maxlength="600" placeholder="e.g. I need 3,000 dentists in Texas with emails and phone numbers"></textarea>
+        <div class="aip-bottom">
+          <div class="aip-examples" id="aipExamples"></div>
+          <button type="submit" class="aip-go" id="aipGo"><span class="aip-spark" aria-hidden="true">&#10022;</span> <span id="aipGoText">Plan my order</span></button>
+        </div>
+      </form>
+      <div class="aip-thinking" id="aipThinking" hidden><span></span><span></span><span></span> <em>AI is reading your request&hellip;</em></div>
+      <div class="aip-result" id="aipResult" aria-live="polite" hidden></div>
+    </div>
+    <p class="aip-note">Plans are a starting point. I check every order personally before it starts.</p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Pricing</h2>
+
+    <h3 class="price-row-title">Amazon seller leads</h3>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-region">USA</div>
+        <div class="price-amount">$280</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <ul>
+          <li>Amazon sellers filtered by your target monthly revenue range</li>
+          <li>Manually researched and verified</li>
+          <li>Free sample before you commit</li>
+        </ul>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: USA">Request a free sample</button>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-region">Germany</div>
+        <div class="price-amount">$280</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <ul>
+          <li>Amazon sellers filtered by your target monthly revenue range</li>
+          <li>Manually researched and verified</li>
+          <li>Free sample before you commit</li>
+        </ul>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: Germany">Request a free sample</button>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-region">United Kingdom</div>
+        <div class="price-amount">$320</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <ul>
+          <li>Amazon sellers filtered by your target monthly revenue range</li>
+          <li>Manually researched and verified</li>
+          <li>Free sample before you commit</li>
+        </ul>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: United Kingdom">Request a free sample</button>
+      </div>
+    </div>
+
+    <h3 class="price-row-title">Other lead types <span class="price-row-note">starting prices</span></h3>
+    <div class="pricing-grid price-grid-five">
+      <div class="price-card price-card-mini reveal">
+        <div class="price-region">Lead Generation (B2B)</div>
+        <div class="price-amount"><small>from</small>$190</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <p class="mini-desc">Decision-makers by industry, job title, company size and location.</p>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Lead Generation" data-prefill="B2B lead generation - starting at $190 per 1,000 leads">Request a free sample</button>
+      </div>
+      <div class="price-card price-card-mini reveal">
+        <div class="price-region">Ecommerce stores</div>
+        <div class="price-amount"><small>from</small>$200</div>
+        <div class="price-unit">per 1,000 leads &middot; lower for bulk</div>
+        <p class="mini-desc">Shopify and other online store owners, with verified contacts.</p>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Shopify Store Leads" data-prefill="Ecommerce store leads - starting at $200 per 1,000 leads">Request a free sample</button>
+      </div>
+      <div class="price-card price-card-mini reveal">
+        <div class="price-region">Stripe stores</div>
+        <div class="price-amount"><small>from</small>$230</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <p class="mini-desc">Stores using Stripe payments, filtered by your tech requirements.</p>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Ecommerce (Stripe / Gmail)" data-prefill="Stripe store leads - starting at $230 per 1,000 leads">Request a free sample</button>
+      </div>
+      <div class="price-card price-card-mini reveal">
+        <div class="price-region">Etsy sellers</div>
+        <div class="price-amount"><small>from</small>$180</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <p class="mini-desc">Active Etsy shops by niche, country and sales history.</p>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="Etsy Seller Leads" data-prefill="Etsy seller leads - starting at $180 per 1,000 leads">Request a free sample</button>
+      </div>
+      <div class="price-card price-card-mini reveal">
+        <div class="price-region">All other lead types</div>
+        <div class="price-amount"><small>from</small>$180</div>
+        <div class="price-unit">per 1,000 leads</div>
+        <p class="mini-desc">Real estate, investors, VC, events, Otto, Kaufland and more.</p>
+        <button type="button" class="price-btn" data-open-lead data-lead-type="All Lead Categories" data-prefill="Leads request - starting at $180 per 1,000 leads">Request a free sample</button>
+      </div>
+    </div>
+    <p class="price-fine">Starting prices. The final price depends on your requirements: filters, country, data points and volume. You always get a free sample and a confirmed quote before paying.</p>
+
+    <div class="calc reveal" id="calc">
+      <div class="calc-form">
+        <h4 class="calc-title">Build Your Leads Order</h4>
+        <div class="calc-grid">
+          <div class="calc-field wide">
+            <label for="calcLeadCat">Leads category</label>
+            <select id="calcLeadCat">
+              <option value="Amazon Leads">Amazon Leads</option>
+              <option value="Amazon Private Label">Amazon Private Label</option>
+              <option value="Lead Generation">Lead Generation</option>
+              <option value="Event Leads">Event Leads</option>
+              <option value="Real Estate Leads">Real Estate Leads</option>
+              <option value="Ecommerce (Stripe / Gmail)">Ecommerce (Stripe / Gmail)</option>
+              <option value="Shopify Store Leads">Shopify Store Leads</option>
+              <option value="Shopify + Mailchimp Users">Shopify + Mailchimp Users</option>
+              <option value="Etsy Seller Leads">Etsy Seller Leads</option>
+              <option value="Otto Leads">Otto Leads</option>
+              <option value="Kaufland Leads">Kaufland Leads</option>
+              <option value="Venture Capital Leads">Venture Capital Leads</option>
+              <option value="Investor Leads">Investor Leads</option>
+              <option value="Women&#x27;s ERG Research">Women's ERG Research</option>
+              <option value="SPF/DMARC/DKIM &amp; GA4/GTM Issue Leads">SPF/DMARC/DKIM &amp; GA4/GTM Issue Leads</option>
+              <option value="All Leads Categories You Want">All Leads Categories You Want</option>
+              <option value="Other (not listed)">Other (not listed)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcCountry">Country</label>
+            <select id="calcCountry"></select>
+            <small id="calcCountryHint"></small>
+          </div>
+          <div class="calc-field" data-for="amazon">
+            <label for="calcRevenue">Monthly revenue range</label>
+            <select id="calcRevenue">
+              <option>Any range</option>
+              <option>Under $10K</option>
+              <option>$10K - $25K</option>
+              <option>$25K - $50K</option>
+              <option>$50K - $100K</option>
+              <option>$100K+</option>
+              <option>Custom range</option>
+            </select>
+          </div>
+          <div class="calc-field" data-for="other" hidden>
+            <label for="calcCity">City / Location</label>
+            <input type="text" id="calcCity" maxlength="80" placeholder="e.g. Berlin, Texas, London">
+          </div>
+          <div class="calc-field wide" id="calcCustomRange" data-for="amazon" hidden>
+            <span class="calc-label">Custom monthly revenue (USD)</span>
+            <div class="calc-range">
+              <input type="number" id="calcRevMin" min="0" step="1000" inputmode="numeric" placeholder="Minimum, e.g. 20000" aria-label="Minimum monthly revenue in USD">
+              <span>to</span>
+              <input type="number" id="calcRevMax" min="0" step="1000" inputmode="numeric" placeholder="Maximum, e.g. 80000" aria-label="Maximum monthly revenue in USD">
+            </div>
+            <small id="calcRevError"></small>
+          </div>
+          <div class="calc-field wide" data-for="amazon">
+            <label for="calcCategory">Category</label>
+            <select id="calcCategory">
+              <option>Any category</option>
+              <option>Home &amp; Kitchen</option>
+              <option>Beauty &amp; Personal Care</option>
+              <option>Health &amp; Household</option>
+              <option>Sports &amp; Outdoors</option>
+              <option>Toys &amp; Games</option>
+              <option>Pet Supplies</option>
+              <option>Electronics</option>
+              <option>Clothing, Shoes &amp; Jewelry</option>
+              <option>Grocery &amp; Gourmet Food</option>
+              <option>Baby</option>
+              <option>Tools &amp; Home Improvement</option>
+              <option>Patio, Lawn &amp; Garden</option>
+              <option>Automotive</option>
+              <option>Office Products</option>
+              <option>Arts, Crafts &amp; Sewing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="calc-field wide" data-for="other" hidden>
+            <label for="calcCategoryText">Category</label>
+            <input type="text" id="calcCategoryText" maxlength="80" placeholder="e.g. Real estate, SaaS, Healthcare">
+          </div>
+          <div class="calc-field wide" data-for="other" hidden>
+            <label for="calcZip">ZIP / Postal codes <span class="calc-optional">(optional)</span></label>
+            <input type="text" id="calcZip" maxlength="400" placeholder="e.g. 10001, 90210, 33101">
+            <small>Target leads by ZIP or postal code (US, UK, AUS, Germany and more). Separate with commas, or leave blank for the whole country.</small>
+          </div>
+        </div>
+
+        <div class="calc-field" data-for="amazon">
+          <span class="calc-label">Seller type</span>
+          <div class="calc-checks">
+            <label><input type="checkbox" name="calcType" value="Private label"> Private label</label>
+            <label><input type="checkbox" name="calcType" value="FBA"> FBA</label>
+            <label><input type="checkbox" name="calcType" value="FBM"> FBM</label>
+            <label><input type="checkbox" name="calcType" value="Reseller"> Reseller</label>
+          </div>
+          <small>Leave all unchecked for any seller type.</small>
+        </div>
+
+        <div class="calc-field">
+          <span class="calc-label">Add-on</span>
+          <div class="calc-checks">
+            <label class="calc-phone"><input type="checkbox" id="calcPhone"> Personal Phone Numbers <span>+$0.10 per lead</span></label>
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label for="calcQty">Number of leads</label>
+          <input type="number" id="calcQty" min="1000" step="500" value="1000" inputmode="numeric">
+          <div class="calc-qty-row">
+            <button type="button" class="qty-chip" data-qty="1000">1,000</button>
+            <button type="button" class="qty-chip" data-qty="2500">2,500</button>
+            <button type="button" class="qty-chip" data-qty="5000">5,000</button>
+            <button type="button" class="qty-chip" data-qty="10000">10,000</button>
+          </div>
+        </div>
+        <p class="calc-note">Bulk discount is applied automatically: 15% off at 5,000+ leads and 20% off at 10,000+ leads. Minimum order is 1,000 leads.</p>
+      </div>
+
+      <div class="calc-summary" aria-live="polite">
+        <div class="calc-summary-title">Your estimate</div>
+        <div class="calc-cat-badge" id="calcCatBadge"><span class="cat-dot"></span><span id="calcCatName">Amazon Leads</span></div>
+        <div id="calcRows"></div>
+        <div class="calc-total-label">Estimated total</div>
+        <div class="calc-total" id="calcTotal">$0.00</div>
+        <div class="calc-per" id="calcPer"></div>
+        <div class="calc-hint" id="calcHint"></div>
+        <button type="button" class="price-btn" id="calcRequest">Request this order</button>
+        <p class="calc-fine">This is an estimate. I'll confirm the details with you before starting.</p>
+        <div class="calc-map" aria-live="polite">
+          <div class="calc-map-head"><span class="map-live"><span class="live-dot"></span>Target market</span><span id="mapCountry">United States</span></div>
+          <div class="calc-map-frame"><svg id="worldMap" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map highlighting the selected country"></svg></div>
+          <div class="calc-map-foot"><span>Researched in Dhaka</span><span class="map-arrow" aria-hidden="true">&rarr;</span><span id="mapTarget">United States</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-bulk">
+      <div>
+        <h3>Need a larger order?</h3>
+        <p>Orders of 5,000+ leads get a discount automatically. For bigger volumes or a custom mix of lead types, contact me for a bulk quote.</p>
+      </div>
+      <div class="price-bulk-actions">
+        <button type="button" class="price-btn" data-open-lead>Get a bulk quote</button>
+        <a class="price-btn secondary" href="mailto:kamruzzamanmju@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-compare" id="why">
+  <div class="wrap">
+    <div class="wc-head">
+      <div class="eyebrow">Why clients choose me</div>
+      <h2>Not another scraped list</h2>
+      <p class="wc-sub">Most lead lists are pulled in bulk by software. Every list I deliver is researched and checked by a real person, so you reach the right people the first time.</p>
+    </div>
+    <div class="wc-grid">
+      <div class="wc-card wc-bad reveal">
+        <div class="wc-label"><span class="wc-dot"></span>Typical scraped list</div>
+        <ul><li style="--i:0"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Pulled in bulk by scraping software</li><li style="--i:1"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Often months or years out of date</li><li style="--i:2"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Generic inboxes like info@ and sales@</li><li style="--i:3"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>High bounce rates that hurt your domain</li><li style="--i:4"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>One-size-fits-all filters</li><li style="--i:5"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Pay first and hope it’s good</li></ul>
+      </div>
+      <div class="wc-vs" aria-hidden="true">VS</div>
+      <div class="wc-card wc-good reveal">
+        <div class="wc-label"><span class="wc-dot"></span>Leads researched by Minju</div>
+        <ul><li style="--i:0"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Researched by hand, record by record</li><li style="--i:1"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Checked that each person still holds the role</li><li style="--i:2"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Decision-makers’ work emails, verified</li><li style="--i:3"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verified emails that keep bounce rates low</li><li style="--i:4"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Built around your exact filters: country, ZIP, revenue, job title</li><li style="--i:5"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Free sample first, pay only when you’re happy</li></ul>
+        <div class="wc-stats">
+          <div><b>5,000+</b><span>orders delivered</span></div>
+          <div><b>100%</b><span>Job Success</span></div>
+          <div><b>8+</b><span>years experience</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wc-cta">
+      <button type="button" class="hero-btn primary" data-open-lead>Get a free sample</button>
+      <a href="#pricing" class="wc-link">See pricing &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="work">
+  <div class="tr-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tr-head">
+      <div class="eyebrow">Track Record</div>
+      <h2>Where I deliver</h2>
+      <p>A steady record across marketplaces and direct client work.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tr-card reveal" style="--c:#22D3EE">
+        <div class="tr-top"><span class="tr-plat">Upwork</span><span class="tr-badge">Top Rated</span></div>
+        <div class="tr-big"><span class="num" data-count-to="100" data-suffix="%">100%</span></div>
+        <div class="tr-label">Job Success</div>
+        <div class="tr-bar"><span style="--w:100%"></span></div>
+        <p>Lead generation, LinkedIn research and Amazon seller leads.</p>
+      </div>
+      <div class="tr-card reveal" style="--c:#4ADE80">
+        <div class="tr-top"><span class="tr-plat">Fiverr</span><span class="tr-badge">$50K+ earned</span></div>
+        <div class="tr-big"><span class="num" data-count-to="500" data-suffix="+">500+</span></div>
+        <div class="tr-label">Orders completed</div>
+        <div class="tr-bar"><span style="--w:82%"></span></div>
+        <p>Amazon seller leads, ecommerce and B2B lead lists.</p>
+      </div>
+      <div class="tr-card reveal" style="--c:#A78BFA">
+        <div class="tr-top"><span class="tr-plat">Direct clients</span><span class="tr-badge">Off-marketplace</span></div>
+        <div class="tr-big"><span class="tr-pre">$</span><span class="num" data-count-to="70" data-suffix="K+">70K+</span></div>
+        <div class="tr-label">Earned on direct projects</div>
+        <div class="tr-bar"><span style="--w:90%"></span></div>
+        <p>Large-scale lead generation projects outside Upwork and Fiverr.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reach">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--amber);">Global Reach</div>
+    <h2 style="color:var(--paper);">Where my clients are</h2>
+    <div class="reach-panel">
+      <div class="reach-chart">
+        <div class="reach-row"><span class="reach-label">USA</span><div class="reach-bar-track"><div class="reach-bar bar-cyan" data-width="50"></div></div><span class="reach-value">50%</span></div>
+        <div class="reach-row"><span class="reach-label">Germany</span><div class="reach-bar-track"><div class="reach-bar bar-purple" data-width="25"></div></div><span class="reach-value">25%</span></div>
+        <div class="reach-row"><span class="reach-label">UK</span><div class="reach-bar-track"><div class="reach-bar bar-pink" data-width="20"></div></div><span class="reach-value">20%</span></div>
+        <div class="reach-row"><span class="reach-label">Spain</span><div class="reach-bar-track"><div class="reach-bar bar-blue" data-width="5"></div></div><span class="reach-value">5%</span></div>
+      </div>
+    </div>
+    <p class="reach-note">Plus clients across France, Netherlands, Austria, Australia, and other markets worldwide.</p>
   </div>
 </section>
 
@@ -1867,268 +2374,6 @@
   </div>
 </section>
 
-<section class="ai-planner" id="ai-planner">
-  <div class="aip-glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="aip-head">
-      <div class="aip-eyebrow"><span class="aip-spark" aria-hidden="true">&#10022;</span> AI Lead Planner</div>
-      <h2>Tell AI what you need. <span>Get a plan in seconds.</span></h2>
-      <p>Type your request in plain words. The AI reads it, builds your order and shows the price, or works out who your best customers are.</p>
-    </div>
-
-    <div class="aip-card">
-      <div class="aip-tabs" role="tablist" aria-label="AI Lead Planner mode">
-        <button type="button" role="tab" class="aip-tab active" data-mode="order" aria-selected="true">Quote my order</button>
-        <button type="button" role="tab" class="aip-tab" data-mode="icp" aria-selected="false">Find my ideal customers</button>
-      </div>
-      <form class="aip-form" id="aipForm" autocomplete="off">
-        <label for="aipInput" class="sr-only" id="aipLabel">Describe the leads you need</label>
-        <textarea id="aipInput" rows="3" maxlength="600" placeholder="e.g. I need 3,000 dentists in Texas with emails and phone numbers"></textarea>
-        <div class="aip-bottom">
-          <div class="aip-examples" id="aipExamples"></div>
-          <button type="submit" class="aip-go" id="aipGo"><span class="aip-spark" aria-hidden="true">&#10022;</span> <span id="aipGoText">Plan my order</span></button>
-        </div>
-      </form>
-      <div class="aip-thinking" id="aipThinking" hidden><span></span><span></span><span></span> <em>AI is reading your request&hellip;</em></div>
-      <div class="aip-result" id="aipResult" aria-live="polite" hidden></div>
-    </div>
-    <p class="aip-note">Plans are a starting point. I check every order personally before it starts.</p>
-  </div>
-</section>
-
-<section class="pricing" id="pricing">
-  <div class="wrap">
-    <div class="eyebrow">Pricing</div>
-    <h2>Pricing</h2>
-
-    <h3 class="price-row-title">Amazon seller leads</h3>
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <div class="price-region">USA</div>
-        <div class="price-amount">$280</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <ul>
-          <li>Amazon sellers filtered by your target monthly revenue range</li>
-          <li>Manually researched and verified</li>
-          <li>Free sample before you commit</li>
-        </ul>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: USA">Request a free sample</button>
-      </div>
-      <div class="price-card reveal">
-        <div class="price-region">Germany</div>
-        <div class="price-amount">$280</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <ul>
-          <li>Amazon sellers filtered by your target monthly revenue range</li>
-          <li>Manually researched and verified</li>
-          <li>Free sample before you commit</li>
-        </ul>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: Germany">Request a free sample</button>
-      </div>
-      <div class="price-card reveal">
-        <div class="price-region">United Kingdom</div>
-        <div class="price-amount">$320</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <ul>
-          <li>Amazon sellers filtered by your target monthly revenue range</li>
-          <li>Manually researched and verified</li>
-          <li>Free sample before you commit</li>
-        </ul>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Amazon Seller Leads (by revenue range)" data-prefill="Amazon seller leads - Country: United Kingdom">Request a free sample</button>
-      </div>
-    </div>
-
-    <h3 class="price-row-title">Other lead types <span class="price-row-note">starting prices</span></h3>
-    <div class="pricing-grid price-grid-five">
-      <div class="price-card price-card-mini reveal">
-        <div class="price-region">Lead Generation (B2B)</div>
-        <div class="price-amount"><small>from</small>$190</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <p class="mini-desc">Decision-makers by industry, job title, company size and location.</p>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Lead Generation" data-prefill="B2B lead generation - starting at $190 per 1,000 leads">Request a free sample</button>
-      </div>
-      <div class="price-card price-card-mini reveal">
-        <div class="price-region">Ecommerce stores</div>
-        <div class="price-amount"><small>from</small>$200</div>
-        <div class="price-unit">per 1,000 leads &middot; lower for bulk</div>
-        <p class="mini-desc">Shopify and other online store owners, with verified contacts.</p>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Shopify Store Leads" data-prefill="Ecommerce store leads - starting at $200 per 1,000 leads">Request a free sample</button>
-      </div>
-      <div class="price-card price-card-mini reveal">
-        <div class="price-region">Stripe stores</div>
-        <div class="price-amount"><small>from</small>$230</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <p class="mini-desc">Stores using Stripe payments, filtered by your tech requirements.</p>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Ecommerce (Stripe / Gmail)" data-prefill="Stripe store leads - starting at $230 per 1,000 leads">Request a free sample</button>
-      </div>
-      <div class="price-card price-card-mini reveal">
-        <div class="price-region">Etsy sellers</div>
-        <div class="price-amount"><small>from</small>$180</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <p class="mini-desc">Active Etsy shops by niche, country and sales history.</p>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="Etsy Seller Leads" data-prefill="Etsy seller leads - starting at $180 per 1,000 leads">Request a free sample</button>
-      </div>
-      <div class="price-card price-card-mini reveal">
-        <div class="price-region">All other lead types</div>
-        <div class="price-amount"><small>from</small>$180</div>
-        <div class="price-unit">per 1,000 leads</div>
-        <p class="mini-desc">Real estate, investors, VC, events, Otto, Kaufland and more.</p>
-        <button type="button" class="price-btn" data-open-lead data-lead-type="All Lead Categories" data-prefill="Leads request - starting at $180 per 1,000 leads">Request a free sample</button>
-      </div>
-    </div>
-    <p class="price-fine">Starting prices. The final price depends on your requirements: filters, country, data points and volume. You always get a free sample and a confirmed quote before paying.</p>
-
-    <div class="calc reveal" id="calc">
-      <div class="calc-form">
-        <h4 class="calc-title">Build Your Leads Order</h4>
-        <div class="calc-grid">
-          <div class="calc-field wide">
-            <label for="calcLeadCat">Leads category</label>
-            <select id="calcLeadCat">
-              <option value="Amazon Leads">Amazon Leads</option>
-              <option value="Amazon Private Label">Amazon Private Label</option>
-              <option value="Lead Generation">Lead Generation</option>
-              <option value="Event Leads">Event Leads</option>
-              <option value="Real Estate Leads">Real Estate Leads</option>
-              <option value="Ecommerce (Stripe / Gmail)">Ecommerce (Stripe / Gmail)</option>
-              <option value="Shopify Store Leads">Shopify Store Leads</option>
-              <option value="Shopify + Mailchimp Users">Shopify + Mailchimp Users</option>
-              <option value="Etsy Seller Leads">Etsy Seller Leads</option>
-              <option value="Otto Leads">Otto Leads</option>
-              <option value="Kaufland Leads">Kaufland Leads</option>
-              <option value="Venture Capital Leads">Venture Capital Leads</option>
-              <option value="Investor Leads">Investor Leads</option>
-              <option value="Women&#x27;s ERG Research">Women's ERG Research</option>
-              <option value="SPF/DMARC/DKIM &amp; GA4/GTM Issue Leads">SPF/DMARC/DKIM &amp; GA4/GTM Issue Leads</option>
-              <option value="All Leads Categories You Want">All Leads Categories You Want</option>
-              <option value="Other (not listed)">Other (not listed)</option>
-            </select>
-          </div>
-          <div class="calc-field">
-            <label for="calcCountry">Country</label>
-            <select id="calcCountry"></select>
-            <small id="calcCountryHint"></small>
-          </div>
-          <div class="calc-field" data-for="amazon">
-            <label for="calcRevenue">Monthly revenue range</label>
-            <select id="calcRevenue">
-              <option>Any range</option>
-              <option>Under $10K</option>
-              <option>$10K - $25K</option>
-              <option>$25K - $50K</option>
-              <option>$50K - $100K</option>
-              <option>$100K+</option>
-              <option>Custom range</option>
-            </select>
-          </div>
-          <div class="calc-field" data-for="other" hidden>
-            <label for="calcCity">City / Location</label>
-            <input type="text" id="calcCity" maxlength="80" placeholder="e.g. Berlin, Texas, London">
-          </div>
-          <div class="calc-field wide" id="calcCustomRange" data-for="amazon" hidden>
-            <span class="calc-label">Custom monthly revenue (USD)</span>
-            <div class="calc-range">
-              <input type="number" id="calcRevMin" min="0" step="1000" inputmode="numeric" placeholder="Minimum, e.g. 20000" aria-label="Minimum monthly revenue in USD">
-              <span>to</span>
-              <input type="number" id="calcRevMax" min="0" step="1000" inputmode="numeric" placeholder="Maximum, e.g. 80000" aria-label="Maximum monthly revenue in USD">
-            </div>
-            <small id="calcRevError"></small>
-          </div>
-          <div class="calc-field wide" data-for="amazon">
-            <label for="calcCategory">Category</label>
-            <select id="calcCategory">
-              <option>Any category</option>
-              <option>Home &amp; Kitchen</option>
-              <option>Beauty &amp; Personal Care</option>
-              <option>Health &amp; Household</option>
-              <option>Sports &amp; Outdoors</option>
-              <option>Toys &amp; Games</option>
-              <option>Pet Supplies</option>
-              <option>Electronics</option>
-              <option>Clothing, Shoes &amp; Jewelry</option>
-              <option>Grocery &amp; Gourmet Food</option>
-              <option>Baby</option>
-              <option>Tools &amp; Home Improvement</option>
-              <option>Patio, Lawn &amp; Garden</option>
-              <option>Automotive</option>
-              <option>Office Products</option>
-              <option>Arts, Crafts &amp; Sewing</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="calc-field wide" data-for="other" hidden>
-            <label for="calcCategoryText">Category</label>
-            <input type="text" id="calcCategoryText" maxlength="80" placeholder="e.g. Real estate, SaaS, Healthcare">
-          </div>
-          <div class="calc-field wide" data-for="other" hidden>
-            <label for="calcZip">ZIP / Postal codes <span class="calc-optional">(optional)</span></label>
-            <input type="text" id="calcZip" maxlength="400" placeholder="e.g. 10001, 90210, 33101">
-            <small>Target leads by ZIP or postal code (US, UK, AUS, Germany and more). Separate with commas, or leave blank for the whole country.</small>
-          </div>
-        </div>
-
-        <div class="calc-field" data-for="amazon">
-          <span class="calc-label">Seller type</span>
-          <div class="calc-checks">
-            <label><input type="checkbox" name="calcType" value="Private label"> Private label</label>
-            <label><input type="checkbox" name="calcType" value="FBA"> FBA</label>
-            <label><input type="checkbox" name="calcType" value="FBM"> FBM</label>
-            <label><input type="checkbox" name="calcType" value="Reseller"> Reseller</label>
-          </div>
-          <small>Leave all unchecked for any seller type.</small>
-        </div>
-
-        <div class="calc-field">
-          <span class="calc-label">Add-on</span>
-          <div class="calc-checks">
-            <label class="calc-phone"><input type="checkbox" id="calcPhone"> Personal Phone Numbers <span>+$0.10 per lead</span></label>
-          </div>
-        </div>
-
-        <div class="calc-field">
-          <label for="calcQty">Number of leads</label>
-          <input type="number" id="calcQty" min="1000" step="500" value="1000" inputmode="numeric">
-          <div class="calc-qty-row">
-            <button type="button" class="qty-chip" data-qty="1000">1,000</button>
-            <button type="button" class="qty-chip" data-qty="2500">2,500</button>
-            <button type="button" class="qty-chip" data-qty="5000">5,000</button>
-            <button type="button" class="qty-chip" data-qty="10000">10,000</button>
-          </div>
-        </div>
-        <p class="calc-note">Bulk discount is applied automatically: 15% off at 5,000+ leads and 20% off at 10,000+ leads. Minimum order is 1,000 leads.</p>
-      </div>
-
-      <div class="calc-summary" aria-live="polite">
-        <div class="calc-summary-title">Your estimate</div>
-        <div class="calc-cat-badge" id="calcCatBadge"><span class="cat-dot"></span><span id="calcCatName">Amazon Leads</span></div>
-        <div id="calcRows"></div>
-        <div class="calc-total-label">Estimated total</div>
-        <div class="calc-total" id="calcTotal">$0.00</div>
-        <div class="calc-per" id="calcPer"></div>
-        <div class="calc-hint" id="calcHint"></div>
-        <button type="button" class="price-btn" id="calcRequest">Request this order</button>
-        <p class="calc-fine">This is an estimate. I'll confirm the details with you before starting.</p>
-        <div class="calc-map" aria-live="polite">
-          <div class="calc-map-head"><span class="map-live"><span class="live-dot"></span>Target market</span><span id="mapCountry">United States</span></div>
-          <div class="calc-map-frame"><svg id="worldMap" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map highlighting the selected country"></svg></div>
-          <div class="calc-map-foot"><span>Researched in Dhaka</span><span class="map-arrow" aria-hidden="true">&rarr;</span><span id="mapTarget">United States</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="price-bulk">
-      <div>
-        <h3>Need a larger order?</h3>
-        <p>Orders of 5,000+ leads get a discount automatically. For bigger volumes or a custom mix of lead types, contact me for a bulk quote.</p>
-      </div>
-      <div class="price-bulk-actions">
-        <button type="button" class="price-btn" data-open-lead>Get a bulk quote</button>
-        <a class="price-btn secondary" href="mailto:kamruzzamanmju@gmail.com">Email me</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="tools-we-use" id="tools">
   <div class="wrap">
     <div class="tw-stage">
@@ -2144,66 +2389,71 @@
   </div>
 </section>
 
-<section class="track" id="work">
-  <div class="tr-bg" aria-hidden="true"></div>
+<section class="company-search" id="company-search">
   <div class="wrap">
-    <div class="tr-head">
-      <div class="eyebrow">Track Record</div>
-      <h2>Where I deliver</h2>
-      <p>A steady record across marketplaces and direct client work.</p>
-    </div>
-    <div class="tr-grid">
-      <div class="tr-card reveal" style="--c:#22D3EE">
-        <div class="tr-top"><span class="tr-plat">Upwork</span><span class="tr-badge">Top Rated</span></div>
-        <div class="tr-big"><span class="num" data-count-to="100" data-suffix="%">100%</span></div>
-        <div class="tr-label">Job Success</div>
-        <div class="tr-bar"><span style="--w:100%"></span></div>
-        <p>Lead generation, LinkedIn research and Amazon seller leads.</p>
-      </div>
-      <div class="tr-card reveal" style="--c:#4ADE80">
-        <div class="tr-top"><span class="tr-plat">Fiverr</span><span class="tr-badge">$50K+ earned</span></div>
-        <div class="tr-big"><span class="num" data-count-to="500" data-suffix="+">500+</span></div>
-        <div class="tr-label">Orders completed</div>
-        <div class="tr-bar"><span style="--w:82%"></span></div>
-        <p>Amazon seller leads, ecommerce and B2B lead lists.</p>
-      </div>
-      <div class="tr-card reveal" style="--c:#A78BFA">
-        <div class="tr-top"><span class="tr-plat">Direct clients</span><span class="tr-badge">Off-marketplace</span></div>
-        <div class="tr-big"><span class="tr-pre">$</span><span class="num" data-count-to="70" data-suffix="K+">70K+</span></div>
-        <div class="tr-label">Earned on direct projects</div>
-        <div class="tr-bar"><span style="--w:90%"></span></div>
-        <p>Large-scale lead generation projects outside Upwork and Fiverr.</p>
-      </div>
-    </div>
+    <div class="eyebrow cs-eyebrow">Company Search</div>
+    <h2>Find any company and its decision-makers</h2>
+    <p class="cs-sub">Search by company name or website. See the company's website, its CEO and key people, and its Amazon store or seller profile. Results come live from Google.</p>
+    <form class="cs-form" id="csForm" role="search" autocomplete="off">
+      <label for="csInput" class="sr-only">Company name or website URL</label>
+      <svg class="cs-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m13.6 13.6 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" id="csInput" maxlength="120" placeholder="Company name or website, e.g. Unit8 or astrafy.io" aria-describedby="csHint">
+      <button type="submit" class="cs-btn" id="csBtn">Search</button>
+    </form>
+    <p class="cs-hint" id="csHint">Tip: a website (like <code>brand.com</code>) gives the most exact match.</p>
+    <div class="cs-status" id="csStatus" aria-live="polite"></div>
+    <div class="cs-results" id="csResults"></div>
   </div>
 </section>
 
-<section class="why-compare" id="why">
-  <div class="wrap">
-    <div class="wc-head">
-      <div class="eyebrow">Why clients choose me</div>
-      <h2>Not another scraped list</h2>
-      <p class="wc-sub">Most lead lists are pulled in bulk by software. Every list I deliver is researched and checked by a real person, so you reach the right people the first time.</p>
-    </div>
-    <div class="wc-grid">
-      <div class="wc-card wc-bad reveal">
-        <div class="wc-label"><span class="wc-dot"></span>Typical scraped list</div>
-        <ul><li style="--i:0"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Pulled in bulk by scraping software</li><li style="--i:1"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Often months or years out of date</li><li style="--i:2"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Generic inboxes like info@ and sales@</li><li style="--i:3"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>High bounce rates that hurt your domain</li><li style="--i:4"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>One-size-fits-all filters</li><li style="--i:5"><span class="wc-ico no"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Pay first and hope it’s good</li></ul>
-      </div>
-      <div class="wc-vs" aria-hidden="true">VS</div>
-      <div class="wc-card wc-good reveal">
-        <div class="wc-label"><span class="wc-dot"></span>Leads researched by Minju</div>
-        <ul><li style="--i:0"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Researched by hand, record by record</li><li style="--i:1"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Checked that each person still holds the role</li><li style="--i:2"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Decision-makers’ work emails, verified</li><li style="--i:3"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Verified emails that keep bounce rates low</li><li style="--i:4"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Built around your exact filters: country, ZIP, revenue, job title</li><li style="--i:5"><span class="wc-ico yes"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Free sample first, pay only when you’re happy</li></ul>
-        <div class="wc-stats">
-          <div><b>5,000+</b><span>orders delivered</span></div>
-          <div><b>100%</b><span>Job Success</span></div>
-          <div><b>8+</b><span>years experience</span></div>
-        </div>
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered</h2>
+      <p>Everything clients usually ask before their first order. Still unsure? Ask me directly.</p>
+      <div class="faq-side-cta">
+        <button type="button" class="wc-btn primary" data-open-lead>Ask me a question</button>
+        <a href="mailto:kamruzzamanmju@gmail.com" class="wc-btn ghost">Email me</a>
       </div>
     </div>
-    <div class="wc-cta">
-      <button type="button" class="hero-btn primary" data-open-lead>Get a free sample</button>
-      <a href="#pricing" class="wc-link">See pricing &rarr;</a>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary><span>Where do your leads come from?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>I research every lead by hand, using LinkedIn Sales Navigator, company websites, marketplaces like Amazon, and premium tools such as Apollo, Hunter and SalesQL. Then I check each record myself before it reaches you. No bulk-scraped lists.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Are the emails verified?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes. Every email is verified before delivery to keep your bounce rate low. Personal phone numbers are available on request.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Can I see a sample first?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes. Tell me your target market and I will send a free sample, so you can check the quality before you pay anything.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>How much does it cost?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Amazon seller leads are $280 per 1,000 for the US and Germany, and $320 for the UK. B2B leads start at $190, Shopify leads at $200, Stripe and Gmail ecommerce leads at $230, and Etsy and most other types at $180 per 1,000. Orders of 5,000+ leads get 15% off and 10,000+ get 20% off automatically. The minimum order is 1,000 leads.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>How long does delivery take?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>It depends on the volume and how specific your filters are. You get a clear delivery date with your quote, before you pay.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>What format will I receive?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Excel, CSV or Google Sheets, with the columns you choose, ready to import into your CRM or outreach tool.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Which countries do you cover?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Worldwide. Most clients target the USA, Germany, the UK and Spain, and I also cover the rest of Europe, Australia and beyond. Amazon leads cover the US, UK, Germany, Spain, Australia, France and Mexico marketplaces.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Can I order through Upwork or Fiverr?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes. You can order directly, or through Upwork or Fiverr if you prefer to pay through a platform.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span>Do you offer anything besides leads?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes. I also offer research and data collection, data cleaning and file conversion, social media management, and website building. See all services in Specialties.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -2259,9 +2509,72 @@
   </div>
 </section>
 
-<footer>
-  © 2026 Minju · Lead Generation Expert
-  <div style="margin-top:8px;"><a href="privacy.html">Privacy Policy</a> · <a href="mailto:kamruzzamanmju@gmail.com">kamruzzamanmju@gmail.com</a></div>
+<section class="final-cta">
+  <div class="wrap">
+    <div class="fc-box">
+      <div class="fc-glow" aria-hidden="true"></div>
+      <div class="fc-copy">
+        <h2>Ready to reach the right people?</h2>
+        <p>Tell me who you want to reach. You get a free sample and a clear quote, with no commitment.</p>
+      </div>
+      <div class="fc-actions">
+        <button type="button" class="wc-btn light" data-open-lead>Get my free sample</button>
+        <a href="#ai-planner" class="wc-btn ghost-light">Plan with AI</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cs-overlay" id="csOverlay" aria-hidden="true">
+  <div class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="csProfileName">
+    <button type="button" class="cs-close" id="csClose" aria-label="Close company profile">&times;</button>
+    <div id="csProfile"></div>
+  </div>
+</div>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="#" class="sf-logo" aria-label="Leads Expert, back to top"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gfoot" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#1261FF"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gfoot)"/>
+<path d="M31 9.5C21.3 9.5 13.5 17.1 13.5 26.6 13.5 39.2 31 55.5 31 55.5S48.5 39.2 48.5 26.6C48.5 17.1 40.7 9.5 31 9.5Z" fill="#fff"/>
+<circle cx="31" cy="22.6" r="5.4" fill="#1261FF"/><path d="M21.6 37.6c1.4-5.6 5.1-8.4 9.4-8.4s8 2.8 9.4 8.4c-2.6 2.5-5.8 3.9-9.4 3.9s-6.8-1.4-9.4-3.9Z" fill="#1261FF"/>
+<path d="M50.5 7.5l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6Z" fill="#fff"/></svg><span>Leads <em>Expert</em></span></a>
+        <p>The Right Data. The Right People. Real Opportunities. Manually researched, verified leads for agencies, sellers and B2B teams worldwide.</p>
+        <a href="mailto:kamruzzamanmju@gmail.com" class="sf-mail">kamruzzamanmju@gmail.com</a>
+      </div>
+      <div class="sf-col">
+        <h4>Services</h4>
+        <a href="#specialties" data-sx-cat="leadgen">Lead Generation</a>
+        <a href="#specialties" data-sx-cat="research">Research &amp; Data Collection</a>
+        <a href="#specialties" data-sx-cat="data">Data &amp; File Services</a>
+        <a href="#specialties" data-sx-cat="social">Social Media Management</a>
+        <a href="#specialties" data-sx-cat="web">Website Building</a>
+      </div>
+      <div class="sf-col">
+        <h4>Explore</h4>
+        <a href="#process">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#ai-planner">AI Lead Planner</a>
+        <a href="#company-search">Company Search</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="sf-col">
+        <h4>Connect</h4>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/kamruzzaman-minju-0296b6320/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#signin" data-open-signin="in">Sign in</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span id="sfYear">2026</span> Minju &middot; Leads Expert. All rights reserved.</span>
+      <span>Based in Dhaka, Bangladesh &middot; Working with clients worldwide</span>
+    </div>
+  </div>
 </footer>
 
 
@@ -2341,7 +2654,7 @@
 <script>
   const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { entry.target.classList.toggle('in-view', entry.isIntersecting); });
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
   }, { threshold: 0.2 });
   revealEls.forEach(el => revealObserver.observe(el));
 
@@ -2517,13 +2830,13 @@
 
   const slideInEls = document.querySelectorAll('.slide-in-right');
   const slideInObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { entry.target.classList.toggle('in-view', entry.isIntersecting); });
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
   }, { threshold: 0.25 });
   slideInEls.forEach(el => slideInObserver.observe(el));
 
   const growInEls = document.querySelectorAll('.grow-in');
   const growInObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { entry.target.classList.toggle('in-view', entry.isIntersecting); });
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
   }, { threshold: 0.25 });
   growInEls.forEach(el => growInObserver.observe(el));
 
@@ -4654,5 +4967,23 @@ const AUTH_CONFIG = {
 })();
 </script>
 
+
+<script>
+/* ===== World-class pass: mobile menu, footer service links, year ===== */
+(function(){
+  const header = document.querySelector('header'), burger = document.getElementById('navBurger');
+  if (header && burger) {
+    const setOpen = (on) => { header.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); document.body.classList.toggle('menu-lock', on); };
+    burger.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    header.querySelectorAll('.nav-right a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { setOpen(false); burger.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 1279) setOpen(false); });
+  }
+  document.querySelectorAll('[data-sx-cat]').forEach(a => a.addEventListener('click', () => {
+    const t = document.querySelector('.sx-cat[data-cat="' + a.dataset.sxCat + '"]'); if (t) setTimeout(() => t.click(), 50);
+  }));
+  const y = document.getElementById('sfYear'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
