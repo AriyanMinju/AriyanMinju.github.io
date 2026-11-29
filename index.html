@@ -1543,6 +1543,23 @@
   .cs-pills span{font-size:12px; font-weight:600; color:#E2E8F0; padding:5px 10px; border-radius:20px; background:rgba(148,197,255,0.08); border:1px solid rgba(148,197,255,0.16);}
   @media (max-width:1100px){ .cases-grid{grid-template-columns:1fr 1fr;} }
   @media (max-width:560px){ .cases-grid{grid-template-columns:1fr;} .cases{padding:72px 0;} }
+  .vc-badge{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-right:4px; border-radius:50%; font-size:11px; font-weight:800; color:#fff; background:linear-gradient(135deg,#1261FF,#22D3EE); vertical-align:-3px;}
+
+  /* cleaner hero (desktop): photo has room, Lead Finder sits to its right, stats become one bar underneath */
+  @media (min-width:1181px){
+    .hero-v8 .photo-frame, .hero-v8 .photo-ring, .hero-v8 .photo-orbit, .hero-v8 .hero-platform{left:30%;}
+    .hero-v8 .photo-frame{top:40px;} .hero-v8 .photo-ring{top:36px;} .hero-v8 .photo-orbit{top:165px;} .hero-v8 .hero-platform{top:330px;}
+    .hero-v8 .hero-search{right:0; top:24px; width:262px; animation-duration:9s;}
+    .hero-v8 .hero-glass{left:2%; right:auto; bottom:6px; width:auto; display:flex; align-items:center; gap:22px; padding:14px 24px; animation:none;}
+    .hero-v8 .hero-glass .glass-live{display:none;}
+    .hero-v8 .hero-glass .glass-line{width:1px; height:38px; margin:0; background:linear-gradient(180deg, transparent, rgba(34,211,238,0.6), transparent);}
+    .hero-v8 .hero-glass .glass-stat .num{font-size:28px;}
+    .hero-v8 .hero-glass .glass-label{font-size:12px;}
+  }
+  /* less clutter: chat bubble appears after a little scrolling; no Ctrl+K hint on touch screens */
+  #faqBotLauncher{transition:opacity .35s ease, transform .35s ease;}
+  body:not(.fx-scrolled) #faqBotLauncher{opacity:0; transform:translateY(16px) scale(.9); pointer-events:none;}
+  @media (hover:none), (max-width:760px){ .fx-kbd-hint{display:none !important;} }
   /* polish: footer link reset, wider contact, consistent button font */
   .site-footer a{margin:0;}
   .site-footer .sf-col a:hover, .site-footer .sf-mail:hover{color:#fff;}
@@ -1663,43 +1680,39 @@
 <main id="main">
 <section class="trusted-by">
   <div class="wrap trusted-head">
-    <span class="trusted-kicker"><span class="live-dot"></span>Real clients, real results</span>
+    <span class="trusted-kicker"><span class="live-dot"></span>Who I work with</span>
     <h2 class="trusted-title" data-text="Trusted by sellers, agencies &amp; brands worldwide">Trusted by sellers, agencies &amp; brands worldwide</h2>
   </div>
   <div class="marquee">
     <div class="marquee-track">
-      <span class="marquee-item" style="--c:#22D3EE"><span class="mi-dot"></span>StartEngine</span>
-      <span class="marquee-item" style="--c:#F472B6"><span class="mi-dot"></span>SHEIN U.S.</span>
-      <span class="marquee-item" style="--c:#A78BFA"><span class="mi-dot"></span>Tapstitch</span>
-      <span class="marquee-item" style="--c:#34D399"><span class="mi-dot"></span>Ninja Partners</span>
-      <span class="marquee-item" style="--c:#FBBF24"><span class="mi-dot"></span>Add More Colors</span>
-      <span class="marquee-item" style="--c:#60A5FA"><span class="mi-dot"></span>EQUALICE GmbH</span>
-      <span class="marquee-item" style="--c:#FB923C"><span class="mi-dot"></span>amzvisuals.ai</span>
-      <span class="marquee-item" style="--c:#F87171"><span class="mi-dot"></span>Julia Korn Executive &amp; Career Coaching</span>
-      <span class="marquee-item" style="--c:#2DD4BF"><span class="mi-dot"></span>H.P. Kaysser GmbH + Co. KG</span>
-      <span class="marquee-item" style="--c:#C084FC"><span class="mi-dot"></span>Seller Support Marketing</span>
-      <span class="marquee-item" style="--c:#FACC15"><span class="mi-dot"></span>PPC DOCTOR</span>
-      <span class="marquee-item" style="--c:#4ADE80"><span class="mi-dot"></span>Novazon</span>
-      <span class="marquee-item" style="--c:#38BDF8"><span class="mi-dot"></span>SINExByKUBS</span>
-      <span class="marquee-item" style="--c:#FB7185"><span class="mi-dot"></span>Amazon</span>
-      <span class="marquee-item" style="--c:#E879F9"><span class="mi-dot"></span>TikTok</span>
-      <a class="marquee-item" style="--c:#FDBA74" href="https://www.linkedin.com/company/79988567/" target="_blank" rel="noopener"><span class="mi-dot"></span>Impact Wolves</a>
-      <span class="marquee-item" style="--c:#22D3EE"><span class="mi-dot"></span>StartEngine</span>
-      <span class="marquee-item" style="--c:#F472B6"><span class="mi-dot"></span>SHEIN U.S.</span>
-      <span class="marquee-item" style="--c:#A78BFA"><span class="mi-dot"></span>Tapstitch</span>
-      <span class="marquee-item" style="--c:#34D399"><span class="mi-dot"></span>Ninja Partners</span>
-      <span class="marquee-item" style="--c:#FBBF24"><span class="mi-dot"></span>Add More Colors</span>
-      <span class="marquee-item" style="--c:#60A5FA"><span class="mi-dot"></span>EQUALICE GmbH</span>
-      <span class="marquee-item" style="--c:#FB923C"><span class="mi-dot"></span>amzvisuals.ai</span>
-      <span class="marquee-item" style="--c:#F87171"><span class="mi-dot"></span>Julia Korn Executive &amp; Career Coaching</span>
-      <span class="marquee-item" style="--c:#2DD4BF"><span class="mi-dot"></span>H.P. Kaysser GmbH + Co. KG</span>
-      <span class="marquee-item" style="--c:#C084FC"><span class="mi-dot"></span>Seller Support Marketing</span>
-      <span class="marquee-item" style="--c:#FACC15"><span class="mi-dot"></span>PPC DOCTOR</span>
-      <span class="marquee-item" style="--c:#4ADE80"><span class="mi-dot"></span>Novazon</span>
-      <span class="marquee-item" style="--c:#38BDF8"><span class="mi-dot"></span>SINExByKUBS</span>
-      <span class="marquee-item" style="--c:#FB7185"><span class="mi-dot"></span>Amazon</span>
-      <span class="marquee-item" style="--c:#E879F9"><span class="mi-dot"></span>TikTok</span>
-      <a class="marquee-item" style="--c:#FDBA74" href="https://www.linkedin.com/company/79988567/" target="_blank" rel="noopener"><span class="mi-dot"></span>Impact Wolves</a>
+      <span class="marquee-item" style="--c:#22D3EE"><span class="mi-dot"></span>Amazon private label brands</span>
+      <span class="marquee-item" style="--c:#F472B6"><span class="mi-dot"></span>Shopify &amp; DTC brands</span>
+      <span class="marquee-item" style="--c:#A78BFA"><span class="mi-dot"></span>Marketing agencies</span>
+      <span class="marquee-item" style="--c:#34D399"><span class="mi-dot"></span>SaaS startups</span>
+      <span class="marquee-item" style="--c:#FBBF24"><span class="mi-dot"></span>Amazon growth agencies</span>
+      <span class="marquee-item" style="--c:#60A5FA"><span class="mi-dot"></span>Vendor Central brands</span>
+      <span class="marquee-item" style="--c:#FB923C"><span class="mi-dot"></span>Event companies</span>
+      <span class="marquee-item" style="--c:#F87171"><span class="mi-dot"></span>Coaches &amp; consultants</span>
+      <span class="marquee-item" style="--c:#2DD4BF"><span class="mi-dot"></span>Manufacturers</span>
+      <span class="marquee-item" style="--c:#C084FC"><span class="mi-dot"></span>PPC agencies</span>
+      <span class="marquee-item" style="--c:#FACC15"><span class="mi-dot"></span>Recruiters</span>
+      <span class="marquee-item" style="--c:#4ADE80"><span class="mi-dot"></span>Ecommerce sellers</span>
+      <span class="marquee-item" style="--c:#38BDF8"><span class="mi-dot"></span>Investors &amp; VCs</span>
+      <span class="marquee-item" style="--c:#FB7185"><span class="mi-dot"></span>Real estate teams</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#22D3EE"><span class="mi-dot"></span>Amazon private label brands</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#F472B6"><span class="mi-dot"></span>Shopify &amp; DTC brands</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#A78BFA"><span class="mi-dot"></span>Marketing agencies</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#34D399"><span class="mi-dot"></span>SaaS startups</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#FBBF24"><span class="mi-dot"></span>Amazon growth agencies</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#60A5FA"><span class="mi-dot"></span>Vendor Central brands</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#FB923C"><span class="mi-dot"></span>Event companies</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#F87171"><span class="mi-dot"></span>Coaches &amp; consultants</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#2DD4BF"><span class="mi-dot"></span>Manufacturers</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#C084FC"><span class="mi-dot"></span>PPC agencies</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#FACC15"><span class="mi-dot"></span>Recruiters</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#4ADE80"><span class="mi-dot"></span>Ecommerce sellers</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#38BDF8"><span class="mi-dot"></span>Investors &amp; VCs</span>
+      <span class="marquee-item" aria-hidden="true" style="--c:#FB7185"><span class="mi-dot"></span>Real estate teams</span>
     </div>
   </div>
 </section>
@@ -2311,42 +2324,42 @@
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju consistently delivers high-quality, well-researched lead lists. The data is accurate, reliable, and tailored to our specific requirements. His attention to detail and communication make him a valuable partner."</p>
-      <p class="client-name"><strong>Jonas</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"We've worked with Minju on multiple lead generation projects, and the quality has always been excellent. The leads are manually researched, verified, and delivered on time. Highly recommended."</p>
-      <p class="client-name"><strong>Peter</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"Professional, responsive, and committed to delivering quality work. The lead lists were customized to my requirements and helped save significant research time."</p>
-      <p class="client-name"><strong>Julia</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"A complete delight to work with. I have been working with him for a couple of years now for my data needs."</p>
-      <p class="client-name"><strong>Abdullah</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"This is not our first order from MINJU — we’ve been regularly purchasing data for almost a year now, and we’re absolutely satisfied every single time. Communication, quality, and reliability are consistently excellent. Definitely recommended — 5 stars without hesitation! TOP service!"</p>
-      <p class="client-name"><strong>Nadia</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"Extremely quick and responsive! Delivered high-quality work and paid close attention to my instructions. Communicated clearly throughout the process and made sure everything was done exactly as requested. Highly recommend!"</p>
-      <p class="client-name"><strong>Joece</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju was friendly, polite, and easy to work with. He verified he understood the requested information and delivered a complete, detailed report in a timely manner. If all goes well, I hope to work with him again soon!"</p>
-      <p class="client-name"><strong>Stacy</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju truly EXCEEDED my expectations in the sales domain, delivering top-notch work with remarkable professionalism and ATTENTION to detail. 😊 Collaborating with [him] was a breeze, as [he] was highly responsive and consistently went above and beyond in delivering on time. Highly recommended!"</p>
-      <p class="client-name"><strong>Will</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
@@ -2376,42 +2389,42 @@
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju consistently delivers high-quality, well-researched lead lists. The data is accurate, reliable, and tailored to our specific requirements. His attention to detail and communication make him a valuable partner."</p>
-      <p class="client-name"><strong>Jonas</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"We've worked with Minju on multiple lead generation projects, and the quality has always been excellent. The leads are manually researched, verified, and delivered on time. Highly recommended."</p>
-      <p class="client-name"><strong>Peter</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"Professional, responsive, and committed to delivering quality work. The lead lists were customized to my requirements and helped save significant research time."</p>
-      <p class="client-name"><strong>Julia</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"A complete delight to work with. I have been working with him for a couple of years now for my data needs."</p>
-      <p class="client-name"><strong>Abdullah</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"This is not our first order from MINJU — we’ve been regularly purchasing data for almost a year now, and we’re absolutely satisfied every single time. Communication, quality, and reliability are consistently excellent. Definitely recommended — 5 stars without hesitation! TOP service!"</p>
-      <p class="client-name"><strong>Nadia</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"Extremely quick and responsive! Delivered high-quality work and paid close attention to my instructions. Communicated clearly throughout the process and made sure everything was done exactly as requested. Highly recommend!"</p>
-      <p class="client-name"><strong>Joece</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju was friendly, polite, and easy to work with. He verified he understood the requested information and delivered a complete, detailed report in a timely manner. If all goes well, I hope to work with him again soon!"</p>
-      <p class="client-name"><strong>Stacy</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
       <p class="quote">"Minju truly EXCEEDED my expectations in the sales domain, delivering top-notch work with remarkable professionalism and ATTENTION to detail. 😊 Collaborating with [him] was a breeze, as [he] was highly responsive and consistently went above and beyond in delivering on time. Highly recommended!"</p>
-      <p class="client-name"><strong>Will</strong></p>
+      <p class="client-name"><strong><span class="vc-badge" aria-hidden="true">&#10003;</span> Verified client</strong></p>
     </div>
     <div class="testimonial-card dup" aria-hidden="true">
       <div class="stars">★★★★★</div>
@@ -5054,6 +5067,14 @@ const AUTH_CONFIG = {
     const t = document.querySelector('.sx-cat[data-cat="' + a.dataset.sxCat + '"]'); if (t) setTimeout(() => t.click(), 50);
   }));
   const y = document.getElementById('sfYear'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+/* show the chat bubble only after the visitor scrolls a little */
+(function(){
+  function check(){ if (scrollY > 500) { document.body.classList.add('fx-scrolled'); removeEventListener('scroll', check); } }
+  addEventListener('scroll', check, { passive: true }); check();
 })();
 </script>
 </body>
