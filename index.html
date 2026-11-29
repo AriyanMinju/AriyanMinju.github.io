@@ -1519,6 +1519,10 @@
   .nav-sign{color:#E2E8F0 !important; background:transparent !important; border:1.5px solid rgba(148,197,255,0.28) !important; box-shadow:none !important;}
   .nav-sign:hover{color:#fff !important; border-color:#22D3EE !important; background:rgba(34,211,238,0.08) !important; box-shadow:0 0 18px -6px rgba(34,211,238,0.6) !important;}
   .nav-sign svg{color:#22D3EE;}
+  /* hero headline: benefit first, name in the line above */
+  .hero-copy h1.h1-long{font-size:clamp(34px,4.2vw,56px) !important; line-height:1.08 !important; letter-spacing:-0.02em; color:#fff;}
+  .hero-copy h1.h1-long .h1-accent{font-size:inherit !important; display:inline;}
+  @media (max-width:480px){ .hero-copy h1.h1-long{font-size:34px !important;} .hero-eyebrow{letter-spacing:.16em !important;} }
   /* polish: footer link reset, wider contact, consistent button font */
   .site-footer a{margin:0;}
   .site-footer .sf-col a:hover, .site-footer .sf-mail:hover{color:#fff;}
@@ -1571,8 +1575,8 @@
   </div>
   <div class="wrap hero-grid hero-v8">
     <div class="hero-copy">
-      <div class="eyebrow hero-eyebrow">Lead Generation Expert</div>
-      <h1><span class="h1-accent">Minju</span></h1>
+      <div class="eyebrow hero-eyebrow">Hi, I'm Minju &middot; Lead Generation Expert</div>
+      <h1 class="h1-long">Verified leads, <span class="h1-accent">researched by hand.</span></h1>
       <p class="hero-slogan"><span>The Right Data.</span> <span>The Right People.</span> <span class="slogan-accent">Real Opportunities.</span></p>
       <p class="role hero-typer">Verified <span id="heroTyped" class="typed-word">Amazon seller leads</span><span class="typer-caret" aria-hidden="true"></span></p>
       <p class="hero-value">Helping businesses find the right companies, contacts, and Amazon sellers to grow. See the quality first with a free sample, before you pay anything.</p>
