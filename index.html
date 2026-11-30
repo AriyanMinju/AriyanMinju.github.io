@@ -1560,6 +1560,20 @@
   #faqBotLauncher{transition:opacity .35s ease, transform .35s ease;}
   body:not(.fx-scrolled) #faqBotLauncher{opacity:0; transform:translateY(16px) scale(.9); pointer-events:none;}
   @media (hover:none), (max-width:760px){ .fx-kbd-hint{display:none !important;} }
+
+  .cs-feature{position:relative; overflow:hidden; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; align-items:center; margin-bottom:18px; padding:34px 36px; border-radius:22px; color:#CBD5E1;
+    background:linear-gradient(125deg,#0A1A3F 0%,#0B1220 55%,#132a5c 100%); border:1px solid rgba(34,211,238,0.25); box-shadow:0 34px 70px -40px rgba(18,97,255,0.8);}
+  .cs-feature::after{content:''; position:absolute; right:-80px; top:-80px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(34,211,238,0.25), transparent 70%); pointer-events:none;}
+  .csf-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .csf-badge{font:700 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:#06111F; background:linear-gradient(135deg,#22D3EE,#4ADE80); padding:5px 10px; border-radius:20px;}
+  .cs-feature h3{margin:14px 0 10px; font-family:var(--font-display); font-size:clamp(28px,3vw,38px); font-weight:800; letter-spacing:-0.02em; color:#fff;}
+  .cs-feature p{margin:0 0 18px; font-size:15.5px; line-height:1.65; color:#AEBBD0; max-width:58ch;}
+  .csf-stats{position:relative; z-index:1; display:grid; gap:14px;}
+  .csf-stat{padding:20px 22px; border-radius:16px; background:rgba(7,13,26,0.6); border:1px solid rgba(148,197,255,0.14);}
+  .csf-stat b{display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(34px,3.6vw,48px); line-height:1; letter-spacing:-0.03em; background:linear-gradient(90deg,#fff,#7FE6F5); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .csf-stat span{display:block; margin-top:6px; font-size:14px; color:#94A3B8;}
+  @media (max-width:860px){ .cs-feature{grid-template-columns:1fr; padding:26px 22px; gap:22px;} .csf-stats{grid-template-columns:1fr 1fr;} }
+  @media (max-width:420px){ .csf-stats{grid-template-columns:1fr;} }
   /* polish: footer link reset, wider contact, consistent button font */
   .site-footer a{margin:0;}
   .site-footer .sf-col a:hover, .site-footer .sf-mail:hover{color:#fff;}
@@ -2278,9 +2292,21 @@
   <div class="wrap">
     <div class="cases-head">
       <div class="eyebrow">Selected projects</div>
-      <h2>170,000+ leads delivered in just these 4 projects</h2>
-      <p>Real orders from real clients. Client names are kept private.</p>
+      <h2>670,000+ leads delivered in just these 5 projects</h2>
+      <p>Real orders from real clients. Other client names are kept private.</p>
     </div>
+    <article class="cs-feature reveal">
+      <div class="csf-copy">
+        <div class="csf-top"><span class="csf-badge">Ongoing partnership</span><span class="cs-tag" style="--c:#22D3EE">Investment platform</span></div>
+        <h3>StartEngine</h3>
+        <p>A weekly lead pipeline for StartEngine, the equity crowdfunding platform. Every week I deliver around 12,000 new researched and verified leads, and the total has passed half a million.</p>
+        <div class="cs-pills"><span>Weekly delivery</span><span>Researched &amp; verified</span><span>Long-term client</span></div>
+      </div>
+      <div class="csf-stats">
+        <div class="csf-stat"><b>500,000+</b><span>leads delivered</span></div>
+        <div class="csf-stat"><b>12,000</b><span>new leads every week</span></div>
+      </div>
+    </article>
     <div class="cases-grid">
       <article class="cs-card reveal" style="--c:#FF9F1C">
         <div class="cs-tag">Amazon &middot; Private label</div>
